@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>PROJECT 365 | The Mission</title>
+<style>
+:root{--bg:#07080a;--panel:#101216;--line:#292d34;--red:#e11d2e;--muted:#9298a3;--white:#f4f5f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#261015 0%,#0a0b0e 38%,#050608 78%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
+.wrap{width:min(1080px,92vw);margin:auto;position:relative}.top{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid #ffffff16}.brand{font-weight:900;letter-spacing:.2em;font-size:13px}.brand span{color:var(--red)}.status{font-size:10px;letter-spacing:.16em;color:#ff6975;border:1px solid #7d202b;padding:8px 11px}
+.hero{text-align:center;padding:clamp(48px,9vw,100px) 0 55px}.eyebrow{font-size:11px;letter-spacing:.38em;color:#b5b8bf}.hero h1{font-size:clamp(58px,14vw,150px);line-height:.82;letter-spacing:-.075em;margin:23px 0 8px;font-weight:1000;text-shadow:0 7px 35px #000}.hero h1 span{color:var(--red)}.sub{font-size:clamp(12px,2vw,16px);letter-spacing:.32em;color:#c4c6ca;margin-top:20px}.mission{font-size:clamp(13px,2vw,17px);font-weight:800;letter-spacing:.12em;margin:30px 0 10px}.dates{color:var(--muted);font-size:11px;letter-spacing:.16em}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:35px auto 0}.unit{background:linear-gradient(180deg,#17191e,#0c0e11);border:1px solid #343840;padding:20px 8px 16px;position:relative}.unit:before{content:"";position:absolute;top:-1px;left:15%;width:70%;height:2px;background:var(--red);box-shadow:0 0 14px #e11d2e}.num{font-size:clamp(34px,7vw,66px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.unit small{display:block;color:#9298a3;font-size:10px;letter-spacing:.22em;margin-top:5px}.progress{max-width:760px;margin:23px auto 0;text-align:left}.progress-head{display:flex;justify-content:space-between;color:#aeb3bc;font-size:10px;letter-spacing:.12em;margin-bottom:9px}.track{height:5px;background:#252930;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#86121e,#f03b4b);box-shadow:0 0 15px #e11d2e;transition:width .5s}.section{padding:35px 0}.section h2{font-size:15px;letter-spacing:.2em;text-transform:uppercase}.section p{color:var(--muted);line-height:1.6;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:#101216d9;border:1px solid var(--line);padding:20px}.card h3{font-size:12px;letter-spacing:.15em;margin:0 0 13px}.field{display:flex;flex-wrap:wrap;gap:10px;align-items:center}select,button{font:inherit}select{background:#090a0d;color:white;border:1px solid #454a53;padding:12px;min-width:180px}button{border:0;background:var(--red);color:white;padding:13px 17px;font-size:11px;font-weight:800;letter-spacing:.12em;cursor:pointer}button.secondary{background:#242830;border:1px solid #454a53}button:hover{filter:brightness(1.15)}.hint{font-size:11px;color:#8d939e;margin-top:12px}.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mile{border:1px solid var(--line);background:#0d0f12;padding:13px}.mile strong{display:block;font-size:19px}.mile small{color:var(--muted);font-size:10px;letter-spacing:.1em}.mile.done{border-color:#8e2631;background:#1a0d11}.footer{padding:30px 0 45px;text-align:center;color:#656b75;font-size:10px;letter-spacing:.18em}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.milestones{grid-template-columns:repeat(2,1fr)}.unit{padding:15px 4px}.top{padding:18px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">P<span>365</span> / THE MISSION</div><div class="status" id="status">MISSION ACTIVE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">A PERSONAL TRANSFORMATION PROJECT</div>
+<h1>PROJECT <span>365</span></h1>
+<div class="sub">ONE YEAR. ONE MISSION.</div>
+<div class="mission">MISSION: BECOME THE BEST VERSION OF ME</div>
+<div class="dates">21 DECEMBER 2026 &nbsp;—&nbsp; 21 DECEMBER 2027</div>
+<div class="timer" aria-live="off">
+<div class="unit"><div class="num" id="days">---</div><small>DAYS</small></div>
+<div class="unit"><div class="num" id="hours">--</div><small>HOURS</small></div>
+<div class="unit"><div class="num" id="minutes">--</div><small>MINUTES</small></div>
+<div class="unit"><div class="num" id="seconds">--</div><small>SECONDS</small></div>
+</div>
+<div class="progress"><div class="progress-head"><span>MISSION PROGRESS</span><span id="pct">0.0%</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+</section>
+<section class="section">
+<h2>Milestone tracker</h2>
+<p>Mark the chapters as you reach them. The timer and progress bar update automatically; milestone checkmarks are saved in this browser.</p>
+<div class="milestones" id="milestones"></div>
+</section>
+<section class="section">
+<h2>Social graphic generator</h2>
+<p>Choose a milestone and create a matching square campaign graphic. Download it as a PNG, ready for Instagram, Facebook or X. Graphics are generated locally in your browser.</p>
+<div class="grid">
+<div class="card">
+<h3>GENERATE CAMPAIGN POSTER</h3>
+<div class="field"><select id="graphicStage">
+<option value="launch">Mission launch · 365 days</option>
+<option value="30">Day 30</option><option value="60">Day 60</option><option value="90">Day 90</option>
+<option value="180">Day 180</option><option value="270">Day 270</option><option value="300">Day 300</option>
+<option value="final">Final reveal · 21.12.2027</option>
+</select><button id="download">DOWNLOAD PNG</button></div>
+<div class="hint">1080 × 1080 px · Black / red cinematic design · No external services</div>
+</div>
+<div class="card">
+<h3>YOUR CAMPAIGN DETAILS</h3>
+<p><strong>Start:</strong> 21 December 2026<br><strong>Final reveal:</strong> 21 December 2027<br><strong>Tagline:</strong> The countdown has begun.</p>
+<button class="secondary" id="copy">COPY CAMPAIGN CAPTION</button>
+<div class="hint" id="copyHint">Use the caption with your launch poster.</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">NO SHORTCUTS. NO BACKWARD STEPS. JUST THE WORK.<br><br>PROJECT 365 · 2026—2027</footer>
+</div>
+<script>
+const START = new Date('2026-12-21T00:00:00');
+const END = new Date('2027-12-21T00:00:00');
+const $ = id => document.getElementById(id);
+function update(){
+ const now=new Date(), total=END-START, left=END-now, elapsed=now-START;
+ const clamped=Math.max(0,Math.min(1,elapsed/total));
+ $('fill').style.width=(clamped*100)+'%'; $('pct').textContent=(clamped*100).toFixed(1)+'%';
+ if(now<START){$('status').textContent='MISSION NOT STARTED'; $('days').textContent=Math.ceil((START-now)/86400000);$('hours').textContent='--';$('minutes').textContent='--';$('seconds').textContent='--';return}
+ if(left<=0){$('status').textContent='MISSION COMPLETE';$('days').textContent='000';$('hours').textContent='00';$('minutes').textContent='00';$('seconds').textContent='00';return}
+ $('status').textContent='MISSION ACTIVE';
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ $('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+}
+update();setInterval(update,1000);
+const milestones=[30,60,90,180,270,300];
+function renderMilestones(){
+ $('milestones').innerHTML='';
+ milestones.forEach(day=>{
+  const done=localStorage.getItem('p365_day_'+day)==='1';
+  const item=document.createElement('label');item.className='mile'+(done?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=done;cb.style.accentColor='#e11d2e';
+  cb.addEventListener('change',()=>{localStorage.setItem('p365_day_'+day,cb.checked?'1':'0');renderMilestones()});
+  const strong=document.createElement('strong');strong.textContent='DAY '+day;
+  const small=document.createElement('small');small.textContent=done?'COMPLETED':'MILESTONE';
+  item.append(cb,strong,small);$('milestones').append(item);
+ });
+}
+renderMilestones();
+function drawPoster(stage){
+ const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');
+ const g=x.createRadialGradient(540,390,40,540,540,850);g.addColorStop(0,'#291016');g.addColorStop(.48,'#0d0e12');g.addColorStop(1,'#030405');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ // cinematic red light bars and subtle grid
+ x.save();x.globalAlpha=.17;x.strokeStyle='#b52a39';x.lineWidth=1;
+ for(let i=0;i<1080;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,1080);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(1080,i);x.stroke()}x.restore();
+ x.fillStyle='#e11d2e';x.fillRect(110,140,860,5);x.fillRect(110,935,860,3);
+ x.textAlign='center';x.fillStyle='#b9bbc1';x.font='bold 25px Arial';x.letterSpacing='9px';x.fillText('A PERSONAL TRANSFORMATION PROJECT',540,215);
+ x.fillStyle='#f5f5f5';x.font='900 116px Arial';x.fillText('PROJECT',540,390);
+ x.fillStyle='#e11d2e';x.font='900 230px Arial';x.fillText((stage==='launch'||stage==='final')?'365':stage,540,610);
+ let title,sub;
+ if(stage==='launch'){title='THE MISSION BEGINS';sub='21 DECEMBER 2026'}
+ else if(stage==='final'){title='THE FINAL REVEAL';sub='21 DECEMBER 2027'}
+ else {title='DAY '+stage;sub='THE WORK CONTINUES'}
+ x.fillStyle='#f2f2f2';x.font='bold 39px Arial';x.fillText(title,540,710);
+ x.fillStyle='#aeb1b8';x.font='bold 25px Arial';x.fillText('MISSION: BECOME THE BEST VERSION OF ME',540,785);
+ x.fillStyle='#d2d3d6';x.font='bold 21px Arial';x.fillText(sub,540,865);
+ x.fillStyle='#777b83';x.font='20px Arial';x.fillText('THE COUNTDOWN HAS BEGUN.',540,985);
+ return c;
+}
+$('download').addEventListener('click',()=>{
+ const stage=$('graphicStage').value,canvas=drawPoster(stage),a=document.createElement('a');
+ a.download='project-365-'+stage+'.png';a.href=canvas.toDataURL('image/png');a.click();
+});
+$('copy').addEventListener('click',async()=>{
+ const text='Today is 21/12/2026.\\nMission: Become the best version of me.\\nEnd date: 21/12/2027.\\n365 days. One mission. The countdown has begun.';
+ try{await navigator.clipboard.writeText(text);$('copyHint').textContent='Caption copied.'}catch(e){$('copyHint').textContent=text}
+});
+</script>
+</body></html>
